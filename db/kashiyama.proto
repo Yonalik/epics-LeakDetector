@@ -1,0 +1,40 @@
+# Kashiyama NeoDry G-Series
+# Raw Modbus RTU frames, slave address 0xF8.
+# CRC bytes are included manually.
+
+Terminator = "";
+InTerminator = "";
+ReplyTimeout = 3000;
+ReadTimeout = 3000;
+LockTimeout = 5000;
+ExtraInput = Ignore;
+
+# Read holding register 0x0003: output frequency [cpm]
+readFreqCpm {
+    out "\xF8\x03\x00\x03\x00\x01\x60\x63";
+    in  "\xF8\x03\x02%02r%*2r";
+}
+
+# Read holding register 0x000D: I/O + pump status bit field
+readStatus {
+    out "\xF8\x03\x00\x0D\x00\x01\x01\xA0";
+    in  "\xF8\x03\x02%02r%*2r";
+}
+
+# Write holding register 0x0020 = 0x0000: Stop pump
+stopPump {
+    out "\xF8\x06\x00\x20\x00\x00\x9C\x69";
+    in  "\xF8\x06\x00\x20\x00\x00\x9C\x69";
+}
+
+# Write holding register 0x00A7 = 0x0002: Operation command setting = Serial COM
+setSerialMode {
+    out "\xF8\x06\x00\xA7\x00\x02\xAD\x81";
+    in  "\xF8\x06\x00\xA7\x00\x02\xAD\x81";
+}
+
+# Write holding register 0x0020 = 0x0001: Start pump
+startPump {
+    out "\xF8\x06\x00\x20\x00\x01\x5D\xA9";
+    in  "\xF8\x06\x00\x20\x00\x01\x5D\xA9";
+}

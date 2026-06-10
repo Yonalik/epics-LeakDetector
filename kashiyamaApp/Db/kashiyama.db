@@ -1,0 +1,41 @@
+record(longin, "$(P)FREQ_CPM") {
+    field(DESC, "Output frequency")
+    field(DTYP, "stream")
+    field(INP,  "@kashiyama.proto readFreqCpm $(PORT)")
+    field(SCAN, "Passive")
+    field(EGU,  "cpm")
+}
+
+record(longin, "$(P)STATUS_RAW") {
+    field(DESC, "Raw pump status")
+    field(DTYP, "stream")
+    field(INP,  "@kashiyama.proto readStatus $(PORT)")
+    field(SCAN, "Passive")
+}
+
+record(bo, "$(P)CMD_STOP") {
+    field(DESC, "Stop pump command")
+    field(DTYP, "stream")
+    field(OUT,  "@kashiyama.proto stopPump $(PORT)")
+    field(ZNAM, "Idle")
+    field(ONAM, "Stop")
+    field(HIGH, "0.1")
+}
+
+record(bo, "$(P)CMD_SERIAL_MODE") {
+    field(DESC, "Set Serial COM mode")
+    field(DTYP, "stream")
+    field(OUT,  "@kashiyama.proto setSerialMode $(PORT)")
+    field(ZNAM, "Idle")
+    field(ONAM, "Serial")
+    field(HIGH, "0.1")
+}
+
+record(bo, "$(P)CMD_START") {
+    field(DESC, "Start pump command")
+    field(DTYP, "stream")
+    field(OUT,  "@kashiyama.proto startPump $(PORT)")
+    field(ZNAM, "Idle")
+    field(ONAM, "Start")
+    field(HIGH, "0.1")
+}

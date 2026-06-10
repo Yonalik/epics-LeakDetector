@@ -1,0 +1,5 @@
+record(ai, "TEST:VALUE") {
+    field(DESC, "Test Value")
+    field(VAL, "1.23")
+}
+

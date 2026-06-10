@@ -1,0 +1,9 @@
+Terminator = "";
+ReplyTimeout = 1000;
+ReadTimeout = 1000;
+ExtraInput = Ignore;
+
+getPressure {
+    out "@253PR1?;FF";
+    in "@253ACK%f;FF";
+}

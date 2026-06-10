@@ -1,0 +1,15 @@
+record(bo, "TURBO:RUN") {
+    field(DESC, "Turbo pump run command")
+    field(ZNAM, "STOP")
+    field(ONAM, "START")
+    field(VAL, "0")
+    field(PINI, "YES")
+}
+
+record(bo, "TURBO:RUN_RBV") {
+    field(DESC, "Turbo pump run readback")
+    field(ZNAM, "STOPPED")
+    field(ONAM, "RUNNING")
+    field(VAL, "0")
+    field(PINI, "YES")
+}

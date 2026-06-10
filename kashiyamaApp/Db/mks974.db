@@ -1,0 +1,9 @@
+record(ai, "$(P)PRESSURE")
+{
+    field(DESC, "MKS 974 pressure")
+    field(DTYP, "stream")
+    field(INP,  "@mks974.proto getPressure $(PORT)")
+    field(SCAN, "1 second")
+    field(EGU,  "Torr")
+    field(PREC, "3")
+}
